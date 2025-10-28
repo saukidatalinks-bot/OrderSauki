@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>SAUKI DATA - Premium Data Bundles</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Version Badge -->
+    <div class="version-badge">v12.0 ✨</div>
+    
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">⚡</div>
+            <h2 class="loading-text">SAUKI DATA</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-subtitle">Loading your experience...</p>
+        </div>
+    </div>
+    
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="badge pulse-animation">
+                <span class="icon">⚡</span>
+                INSTANT DELIVERY
+            </div>
+            <h1 class="hero-title">
+                SAUKI DATA<br>
+                <span class="gradient-text">Lightning Fast Delivery</span>
+            </h1>
+            <p class="hero-subtitle">
+                Get your data bundle instantly. Fast, reliable, and available 24/7.
+            </p>
+            <button class="btn-primary" onclick="goToProducts()" data-testid="button-order-now">
+                Order Now
+                <span class="icon">→</span>
+            </button>
+            
+            <div class="trust-indicators">
+                <div class="trust-item fade-in-up" style="animation-delay: 0.1s">
+                    <div class="trust-icon">⚡</div>
+                    <h3>Instant Delivery</h3>
+                    <p>Seconds away</p>
+                </div>
+                <div class="trust-item fade-in-up" style="animation-delay: 0.2s">
+                    <div class="trust-icon">🕐</div>
+                    <h3>24/7 Support</h3>
+                    <p>Always here</p>
+                </div>
+                <div class="trust-item fade-in-up" style="animation-delay: 0.3s">
+                    <div class="trust-icon">🛡️</div>
+                    <h3>Secure</h3>
+                    <p>Protected data</p>
+                </div>
+                <div class="trust-item fade-in-up" style="animation-delay: 0.4s">
+                    <div class="trust-icon">✓</div>
+                    <h3>100% Reliable</h3>
+                    <p>Guaranteed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Screen -->
+    <div id="products-screen" class="screen">
+        <div class="container">
+            <button class="back-button" onclick="goToWelcome()" data-testid="button-back-welcome">
+                ← Back
+            </button>
+            <div class="section-header">
+                <h2>Choose Your Data Plan</h2>
+                <p>Select the perfect data bundle for your needs</p>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Screen -->
+    <div id="payment-screen" class="screen">
+        <div class="container-small">
+            <button class="back-button" onclick="goToProducts()" data-testid="button-back-products">
+                ← Back to Products
+            </button>
+            <div class="payment-card slide-in-up">
+                <div class="payment-header">
+                    <div class="payment-icon">💳</div>
+                    <h2>Payment Guide</h2>
+                    <p class="payment-description">Transfer payment to complete your purchase</p>
+                </div>
+                
+                <div class="selected-plan-summary">
+                    <h3>Your Selected Plan</h3>
+                    <div class="plan-details" id="paymentPlanDetails">
+                        <div class="plan-name">No plan selected</div>
+                        <div class="plan-amount">₦0</div>
+                    </div>
+                </div>
+                
+                <div class="payment-instructions">
+                    <div class="instruction-badge">
+                        <span class="step-number">1</span>
+                        <span>Transfer Payment to Bank Account</span>
+                    </div>
+                    
+                    <div class="bank-details">
+                        <div class="bank-detail-row">
+                            <span class="detail-label">Bank Name</span>
+                            <div class="detail-value">
+                                <span class="bank-name">Opay</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bank-detail-row highlight">
+                            <span class="detail-label">Account Number</span>
+                            <div class="detail-value">
+                                <span class="account-number">8164135836</span>
+                                <button class="copy-btn" onclick="copyAccountNumber()" data-testid="button-copy-account">
+                                    <span id="copyIcon">📋</span>
+                                    <span id="copyText">Copy</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bank-detail-row">
+                            <span class="detail-label">Account Name</span>
+                            <div class="detail-value">
+                                <span>Abdullahi Adam Usman</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bank-detail-row highlight">
+                            <span class="detail-label">Amount to Pay</span>
+                            <div class="detail-value">
+                                <span class="payment-amount" id="paymentAmount">₦0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-badge">
+                        <span class="step-number">2</span>
+                        <span>Confirm Payment</span>
+                    </div>
+                    
+                    <p class="confirmation-note">
+                        After making the transfer, click the button below to proceed with your order details.
+                    </p>
+                    
+                    <button class="btn-primary btn-full" onclick="proceedToForm()" data-testid="button-proceed-form">
+                        I Have Sent the Money →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Form Screen -->
+    <div id="form-screen" class="screen">
+        <div class="container-small">
+            <button class="back-button" onclick="goToPayment()" data-testid="button-back-payment">
+                ← Back to Payment
+            </button>
+            <div class="form-card slide-in-up">
+                <h2>Complete Your Order</h2>
+                <p class="form-description">Fill in your details to receive your data bundle</p>
+                
+                <form id="order-form" onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label>Name on Receipt *</label>
+                        <input type="text" id="customerName" placeholder="Name as shown on transaction receipt" required data-testid="input-customer-name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone Number (to receive data) *</label>
+                        <input type="tel" id="phoneNumber" placeholder="08012345678" required pattern="[0-9]{11}" data-testid="input-phone-number">
+                        <small>Enter 11-digit phone number</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Selected Product *</label>
+                        <div class="selected-bundle" id="selectedBundle" data-testid="text-selected-bundle">
+                            No plan selected
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-full" data-testid="button-submit-order">
+                        Review Order →
+                    </button>
+                    
+                    <p class="privacy-notice">
+                        🛡️ Your information is secure and never shared
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Screen (NEW) -->
+    <div id="confirmation-screen" class="screen">
+        <div class="container-small">
+            <button class="back-button" onclick="goBackToForm()" data-testid="button-back-form">
+                ← Edit Details
+            </button>
+            <div class="confirmation-card slide-in-up">
+                <div class="confirmation-header">
+                    <div class="confirmation-icon">📋</div>
+                    <h2>Confirm Your Order</h2>
+                    <p class="confirmation-description">Please review your order details before confirming</p>
+                </div>
+                
+                <div class="order-card">
+                    <div class="order-card-header">
+                        <span class="order-card-title">Order Summary</span>
+                        <span class="order-card-badge">Ready to Submit</span>
+                    </div>
+                    
+                    <div class="order-details" id="confirmationOrderDetails">
+                        <!-- Order details will be inserted here -->
+                    </div>
+                    
+                    <div class="order-card-footer">
+                        <div class="total-row">
+                            <span class="total-label">Total Amount</span>
+                            <span class="total-amount" id="confirmationTotalAmount">₦0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="confirmation-actions">
+                    <button class="btn-primary btn-full btn-confirm" onclick="confirmAndRedirect()" data-testid="button-confirm-order">
+                        <span class="btn-icon">✓</span>
+                        Confirm Order & Send to WhatsApp
+                    </button>
+                    <p class="confirmation-info">
+                        You will be redirected to WhatsApp immediately to complete your order
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Powered by <strong>Abdallah Nangere</strong></p>
+        <p class="copyright">&copy; 2024 SAUKI DATA. All rights reserved.</p>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="notification-toast" class="notification-toast">
+        <div class="notification-icon"></div>
+        <div class="notification-content">
+            <div class="notification-title"></div>
+            <div class="notification-message"></div>
+        </div>
+        <button class="notification-close" onclick="closeNotification()">×</button>
+    </div>
+
+    <!-- Floating Help Button -->
+    <button class="floating-help-btn" onclick="showHelp()" data-testid="button-help">
+        <span class="help-icon">?</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
