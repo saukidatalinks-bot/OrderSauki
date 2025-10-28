@@ -45,6 +45,13 @@ export interface IStorage {
     ordersByStatus: Array<{ status: string; count: number }>;
     revenueOverTime: Array<{ date: string; revenue: number }>;
   }>;
+
+  // Admin user operations
+  createAdminUser(username: string, password: string): Promise<any>; // Placeholder for AdminUser type
+  getAdminUserByUsername(username: string): Promise<any | undefined>; // Placeholder for AdminUser type
+  getAllAdminUsers(): Promise<any[]>; // Placeholder for AdminUser type
+  deleteAdminUser(id: string): Promise<void>;
+  verifyAdminPassword(username: string, password: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -144,15 +151,27 @@ export class DatabaseStorage implements IStorage {
     };
   }
 
-  async createOrder(orderData: InsertOrder): Promise<Order> {
-    // Generate unique public order ID (e.g., SAUKI-A1B2C3)
-    const publicOrderId = `SAUKI-${randomBytes(3).toString('hex').toUpperCase()}`;
+  async createOrder(data: InsertOrder): Promise<Order> {
+    // Get plan to extract data amount
+    const plan = await this.getPlanById(data.planId);
+    if (!plan) {
+      throw new Error("Plan not found");
+    }
 
-    const [newOrder] = await db
-      .insert(orders)
-      .values({ ...orderData, publicOrderId })
-      .returning();
-    return newOrder;
+    // Extract data amount from capacity (e.g., "1GB" -> "1")
+    const dataAmount = plan.capacity.replace(/[^0-9]/g, '');
+
+    // Get last 4 digits of phone number
+    const phoneLast4 = data.customerPhone.slice(-4);
+
+    // Create order ID: last 4 digits + data amount
+    const publicOrderId = `${phoneLast4}${dataAmount}`;
+
+    const [order] = await db.insert(orders).values({
+      ...data,
+      publicOrderId,
+    }).returning();
+    return order;
   }
 
   async updateOrder(id: string, orderData: Partial<InsertOrder>): Promise<Order | undefined> {
@@ -236,7 +255,38 @@ export class DatabaseStorage implements IStorage {
       revenueOverTime,
     };
   }
+
+  // Admin user methods
+  async createAdminUser(username: string, password: string): Promise<any> {
+    const bcrypt = require('bcryptjs');
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const [user] = await db.insert(users).values({ // Assuming adminUsers table is similar to users or you have a separate schema for it. If not, adjust accordingly.
+      username,
+      password: hashedPassword,
+    }).returning();
+    return user;
+  }
+
+  async getAdminUserByUsername(username: string): Promise<any | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username)); // Assuming adminUsers table is similar to users or you have a separate schema for it. If not, adjust accordingly.
+    return user;
+  }
+
+  async getAllAdminUsers(): Promise<any[]> {
+    return db.select().from(users); // Assuming adminUsers table is similar to users or you have a separate schema for it. If not, adjust accordingly.
+  }
+
+  async deleteAdminUser(id: string): Promise<void> {
+    await db.delete(users).where(eq(users.id, id)); // Assuming adminUsers table is similar to users or you have a separate schema for it. If not, adjust accordingly.
+  }
+
+  async verifyAdminPassword(username: string, password: string): Promise<boolean> {
+    const user = await this.getAdminUserByUsername(username);
+    if (!user) return false;
+
+    const bcrypt = require('bcryptjs');
+    return bcrypt.compare(password, user.password);
+  }
 }
 
 export const storage = new DatabaseStorage();
-

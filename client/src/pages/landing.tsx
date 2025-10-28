@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Zap, Clock, Shield, Check } from "lucide-react";
+import { Zap, Clock, Shield, Check, ArrowRight } from "lucide-react"; // Added ArrowRight import
 import { Button } from "@/components/ui/button";
 
 export default function Landing() {
@@ -15,11 +15,11 @@ export default function Landing() {
         {/* Animated Background */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#1e40af]/10 via-transparent to-[#06b6d4]/10 animate-pulse" style={{ animationDuration: '10s' }} />
         <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/40 to-transparent" />
-        
+
         {/* Content */}
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-8">
           {/* Badge */}
-          <div 
+          <div
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 border border-primary/30 text-sm font-semibold animate-in fade-in slide-in-from-bottom-4 duration-700"
             data-testid="badge-instant-delivery"
           >
@@ -44,8 +44,8 @@ export default function Landing() {
           {/* CTA Button */}
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
             <Link href="/plans">
-              <Button 
-                size="lg" 
+              <Button
+                size="lg"
                 className="text-lg px-8 py-6 bg-gradient-to-r from-primary to-[#2563eb] hover:shadow-2xl hover:shadow-primary/50 hover:-translate-y-1 transition-all duration-300"
                 data-testid="button-order-now"
               >
@@ -63,8 +63,8 @@ export default function Landing() {
               { icon: Shield, title: "Secure", desc: "Protected data" },
               { icon: Check, title: "100% Reliable", desc: "Guaranteed" }
             ].map((item, i) => (
-              <div 
-                key={i} 
+              <div
+                key={i}
                 className="flex flex-col items-center space-y-3 p-4 rounded-2xl backdrop-blur-sm bg-card/50 border border-card-border hover:bg-card/80 transition-all duration-300"
                 data-testid={`trust-item-${i}`}
               >
@@ -91,6 +91,15 @@ export default function Landing() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Admin Access Link */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-900">
+          <Link href="/admin/login">
+            <Button variant="ghost" className="text-sm text-muted-foreground hover:text-primary">
+              Admin Access →
+            </Button>
+          </Link>
         </div>
       </section>
     </div>

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
-import { LayoutDashboard, Package, ShoppingCart, BarChart3, LogOut } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingCart, BarChart3, LogOut, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
@@ -45,6 +45,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
     { icon: Package, label: "Plans", href: "/admin/plans" },
     { icon: ShoppingCart, label: "Orders", href: "/admin/orders" },
     { icon: BarChart3, label: "Analytics", href: "/admin/analytics" },
+    { icon: Users, label: "Users", href: "/admin/users" },
   ];
 
   return (
