@@ -169,10 +169,14 @@ export class DatabaseStorage implements IStorage {
     // Create order ID: sum of last 4 digits + data amount
     const publicOrderId = (phoneLast4 + dataAmount).toString();
 
+    console.log("Creating order with publicOrderId:", publicOrderId); // Debug log
+
     const [order] = await db.insert(orders).values({
       ...data,
       publicOrderId,
     }).returning();
+
+    console.log("Order created:", order); // Debug log
     return order;
   }
 

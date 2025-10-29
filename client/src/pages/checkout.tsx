@@ -67,9 +67,17 @@ export default function Checkout() {
       return await apiRequest<Order>("POST", "/api/orders", orderData);
     },
     onSuccess: (order) => {
+      console.log("Order created:", order); // Debug log
       setCreatedOrder(order);
       
-      if (!selectedPlan) return;
+      if (!selectedPlan || !order.publicOrderId) {
+        toast({
+          title: "Error",
+          description: "Order ID not generated. Please contact support.",
+          variant: "destructive",
+        });
+        return;
+      }
 
       const message = `Hello Sauki Data Link, I'd like to buy data.
 
@@ -96,7 +104,8 @@ Thank You.`;
         setLocation("/");
       }, 1500);
     },
-    onError: () => {
+    onError: (error) => {
+      console.error("Order creation error:", error);
       toast({
         title: "Order Failed",
         description: "Failed to create order. Please try again.",
