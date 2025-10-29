@@ -154,20 +154,20 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createOrder(data: InsertOrder): Promise<Order> {
-    // Get plan to extract data amount
+    // Get plan to extract price
     const plan = await this.getPlanById(data.planId);
     if (!plan) {
       throw new Error("Plan not found");
     }
 
-    // Extract data amount from capacity (e.g., "1GB" -> "1")
-    const dataAmount = plan.capacity.replace(/[^0-9]/g, '');
-
     // Get last 4 digits of phone number
-    const phoneLast4 = data.customerPhone.slice(-4);
+    const phoneLast4 = parseInt(data.customerPhone.slice(-4));
 
-    // Create order ID: last 4 digits + data amount
-    const publicOrderId = `${phoneLast4}${dataAmount}`;
+    // Get the price (amount of data purchase)
+    const dataAmount = plan.price;
+
+    // Create order ID: sum of last 4 digits + data amount
+    const publicOrderId = (phoneLast4 + dataAmount).toString();
 
     const [order] = await db.insert(orders).values({
       ...data,
