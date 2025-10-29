@@ -106,13 +106,15 @@ Thank You.`;
     },
     onError: (error: any) => {
       console.error("Order creation error:", error);
-      const errorMessage = error?.message || "Failed to create order. Please try again.";
+      
+      // Extract error message from the response body
+      const errorMessage = error?.body?.message || error?.message || "Failed to create order. Please try again.";
       
       // Check if it's a duplicate order error
       if (errorMessage.includes("similar order") || errorMessage.includes("60 seconds")) {
         toast({
           title: "⏱️ Please Wait",
-          description: "A similar order was just placed. Please try again after 60 seconds.",
+          description: errorMessage,
           variant: "destructive",
         });
       } else {

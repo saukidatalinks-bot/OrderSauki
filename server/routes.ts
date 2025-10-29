@@ -137,7 +137,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid order data", errors: error.errors });
       }
       console.error("Error creating order:", error);
-      res.status(500).json({ message: "Failed to create order" });
+      // Pass the actual error message to the frontend
+      const errorMessage = error instanceof Error ? error.message : "Failed to create order";
+      res.status(400).json({ message: errorMessage });
     }
   });
 
