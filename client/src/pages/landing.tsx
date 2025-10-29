@@ -94,7 +94,7 @@ export default function Landing() {
         </div>
 
         {/* Admin Access Link */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-900">
+        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-900">
           <Link href="/admin/login">
             <Button variant="ghost" className="text-sm text-muted-foreground hover:text-primary">
               Admin Access →
@@ -102,6 +102,13 @@ export default function Landing() {
           </Link>
         </div>
       </section>
+
+      {/* Footer */}
+      <footer className="fixed bottom-0 left-0 right-0 py-4 bg-background/80 backdrop-blur-sm border-t border-border">
+        <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
+          © 2025 SAUKI DATA. All rights reserved. | Powered by <span className="text-primary font-semibold">Abdallah Nangere</span>
+        </div>
+      </footer>
     </div>
   );
 }

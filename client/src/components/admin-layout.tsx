@@ -53,9 +53,11 @@ export function AdminLayout({ children }: AdminLayoutProps) {
       {/* Sidebar */}
       <div className="w-64 backdrop-blur-md bg-card/40 border-r border-card-border p-6 flex flex-col">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-[#06b6d4] bg-clip-text text-transparent">
-            SAUKI DATA
-          </h1>
+          <Link href="/">
+            <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-[#06b6d4] bg-clip-text text-transparent cursor-pointer hover:opacity-80 transition-opacity">
+              SAUKI DATA
+            </h1>
+          </Link>
           <p className="text-sm text-muted-foreground">Admin Panel</p>
         </div>
 

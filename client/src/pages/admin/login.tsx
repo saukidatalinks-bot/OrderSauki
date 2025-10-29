@@ -43,6 +43,13 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#0f172a] text-foreground flex items-center justify-center p-4">
+      <Button
+        variant="ghost"
+        className="absolute top-4 left-4 text-muted-foreground hover:text-primary"
+        onClick={() => setLocation("/")}
+      >
+        ← Back to Home
+      </Button>
       <Card className="w-full max-w-md p-8 backdrop-blur-md bg-card/60 border-card-border">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-[#06b6d4] bg-clip-text text-transparent mb-2">

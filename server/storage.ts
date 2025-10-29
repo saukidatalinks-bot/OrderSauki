@@ -2,6 +2,7 @@ import {
   users,
   plans,
   orders,
+  adminUsers,
   type User,
   type UpsertUser,
   type Plan,
@@ -9,6 +10,7 @@ import {
   type Order,
   type InsertOrder,
 } from "@shared/schema";
+import * as schema from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, sql } from "drizzle-orm";
 import { randomBytes } from "crypto";
@@ -260,7 +262,7 @@ export class DatabaseStorage implements IStorage {
   async createAdminUser(username: string, password: string): Promise<any> {
     const bcrypt = require('bcryptjs');
     const hashedPassword = await bcrypt.hash(password, 10);
-    const [user] = await db.insert(users).values({ // Assuming adminUsers table is similar to users or you have a separate schema for it. If not, adjust accordingly.
+    const [user] = await db.insert(schema.adminUsers).values({
       username,
       password: hashedPassword,
     }).returning();
@@ -268,16 +270,16 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getAdminUserByUsername(username: string): Promise<any | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.username, username)); // Assuming adminUsers table is similar to users or you have a separate schema for it. If not, adjust accordingly.
+    const [user] = await db.select().from(schema.adminUsers).where(eq(schema.adminUsers.username, username));
     return user;
   }
 
   async getAllAdminUsers(): Promise<any[]> {
-    return db.select().from(users); // Assuming adminUsers table is similar to users or you have a separate schema for it. If not, adjust accordingly.
+    return db.select().from(schema.adminUsers);
   }
 
   async deleteAdminUser(id: string): Promise<void> {
-    await db.delete(users).where(eq(users.id, id)); // Assuming adminUsers table is similar to users or you have a separate schema for it. If not, adjust accordingly.
+    await db.delete(schema.adminUsers).where(eq(schema.adminUsers.id, id));
   }
 
   async verifyAdminPassword(username: string, password: string): Promise<boolean> {
