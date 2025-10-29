@@ -104,13 +104,24 @@ Thank You.`;
         setLocation("/");
       }, 1500);
     },
-    onError: (error) => {
+    onError: (error: any) => {
       console.error("Order creation error:", error);
-      toast({
-        title: "Order Failed",
-        description: "Failed to create order. Please try again.",
-        variant: "destructive",
-      });
+      const errorMessage = error?.message || "Failed to create order. Please try again.";
+      
+      // Check if it's a duplicate order error
+      if (errorMessage.includes("similar order") || errorMessage.includes("60 seconds")) {
+        toast({
+          title: "⏱️ Please Wait",
+          description: "A similar order was just placed. Please try again after 60 seconds.",
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "Order Failed",
+          description: errorMessage,
+          variant: "destructive",
+        });
+      }
     },
   });
 

@@ -160,16 +160,33 @@ export class DatabaseStorage implements IStorage {
       throw new Error("Plan not found");
     }
 
+    // Extract name prefix (first 2 letters, uppercase)
+    const namePrefix = data.customerName.substring(0, 2).toUpperCase().replace(/[^A-Z]/g, '');
+    if (namePrefix.length < 2) {
+      throw new Error("Customer name must be at least 2 characters");
+    }
+
     // Get last 4 digits of phone number
-    const phoneLast4 = parseInt(data.customerPhone.slice(-4));
+    const phoneLast4 = data.customerPhone.slice(-4);
 
-    // Get the price (amount of data purchase)
-    const dataAmount = plan.price;
+    // Get current minute (00-59)
+    const currentMinute = new Date().getMinutes().toString().padStart(2, '0');
 
-    // Create order ID: sum of last 4 digits + data amount + timestamp for uniqueness
-    const baseOrderId = phoneLast4 + dataAmount;
-    const timestamp = Date.now().toString().slice(-6); // Last 6 digits of timestamp
-    const publicOrderId = `${baseOrderId}${timestamp}`;
+    // Get the price (amount)
+    const amount = plan.price;
+
+    // Create order ID: NamePrefix + Last4Digits + Minute + Amount
+    const publicOrderId = `${namePrefix}${phoneLast4}${currentMinute}${amount}`;
+
+    // Check if an order with same ID exists (same customer, same minute, same plan)
+    const existingOrder = await db
+      .select()
+      .from(orders)
+      .where(eq(orders.publicOrderId, publicOrderId));
+
+    if (existingOrder.length > 0) {
+      throw new Error("A similar order was already placed this minute. Please try again after 60 seconds.");
+    }
 
     console.log("Creating order with publicOrderId:", publicOrderId); // Debug log
 
