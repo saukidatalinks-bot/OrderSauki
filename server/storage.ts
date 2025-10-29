@@ -260,8 +260,8 @@ export class DatabaseStorage implements IStorage {
 
   // Admin user methods
   async createAdminUser(username: string, password: string): Promise<any> {
-    const bcrypt = require('bcryptjs');
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const bcrypt = await import('bcryptjs');
+    const hashedPassword = await bcrypt.default.hash(password, 10);
     const [user] = await db.insert(schema.adminUsers).values({
       username,
       password: hashedPassword,
@@ -286,8 +286,8 @@ export class DatabaseStorage implements IStorage {
     const user = await this.getAdminUserByUsername(username);
     if (!user) return false;
 
-    const bcrypt = require('bcryptjs');
-    return bcrypt.compare(password, user.password);
+    const bcrypt = await import('bcryptjs');
+    return bcrypt.default.compare(password, user.password);
   }
 }
 
