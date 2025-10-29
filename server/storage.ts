@@ -166,8 +166,10 @@ export class DatabaseStorage implements IStorage {
     // Get the price (amount of data purchase)
     const dataAmount = plan.price;
 
-    // Create order ID: sum of last 4 digits + data amount
-    const publicOrderId = (phoneLast4 + dataAmount).toString();
+    // Create order ID: sum of last 4 digits + data amount + timestamp for uniqueness
+    const baseOrderId = phoneLast4 + dataAmount;
+    const timestamp = Date.now().toString().slice(-6); // Last 6 digits of timestamp
+    const publicOrderId = `${baseOrderId}${timestamp}`;
 
     console.log("Creating order with publicOrderId:", publicOrderId); // Debug log
 
