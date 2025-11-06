@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Data Bundles | Sauki Data Links</title>
+  <meta name="description" content="Purchase MTN and Airtel data bundles instantly with Sauki Data Links and confirm via WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="nav-bar">
+      <a class="brand" href="/">
+        <span>SDL</span>
+        Sauki Data Links
+      </a>
+      <button class="mobile-nav-toggle" data-toggle="nav">Menu</button>
+      <nav class="nav-links" data-nav>
+        <a href="/buy.html" aria-current="page">Buy Data</a>
+        <a href="/agent.html">Become an Agent</a>
+        <a href="/admin.html">Admin Portal</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="badge">Step-by-step data purchase</div>
+          <h1>Choose. Pay. Confirm.</h1>
+          <p>
+            Browse curated MTN and Airtel bundles, follow secure payment instructions, complete your order card, and redirect instantly to WhatsApp for confirmation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="alert" id="buyAlert"></div>
+
+      <div class="step" data-step="catalog">
+        <h3>Step 1 • Pick your preferred plan</h3>
+        <p class="muted">All plans include 1 month validity unless stated otherwise.</p>
+        <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+        <div class="empty-state" id="productsEmpty" hidden>Products are loading...</div>
+      </div>
+
+      <div class="step hidden" data-step="payment">
+        <h3>Step 2 • Make payment to Sauki Data Links</h3>
+        <p>
+          You selected <strong data-payment="product-name"></strong> for <strong data-payment="product-price"></strong>.
+        </p>
+        <div class="grid-two">
+          <div>
+            <p class="muted">Transfer to the official business account below:</p>
+            <ul class="contact-list">
+              <li>
+                <strong>Bank:</strong> <span class="highlight" data-payment="bank">Opay</span>
+              </li>
+              <li>
+                <strong>Account Name:</strong> <span class="highlight" data-payment="account-name">Abdullahi Adam Usman</span>
+              </li>
+              <li>
+                <strong>Account Number:</strong> <span class="highlight" data-payment="account-number">8164135836</span>
+              </li>
+            </ul>
+          </div>
+          <div class="floating-card">
+            <p class="muted">Once you have sent the transfer, click “I Have Sent the Money” to complete your order card.</p>
+            <div class="actions">
+              <button class="btn btn-secondary" type="button" data-action="copy-account">Copy Account Number</button>
+              <button class="btn btn-primary" type="button" data-action="confirm-payment">I Have Sent the Money</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step hidden" data-step="order">
+        <h3>Step 3 • Complete your order card</h3>
+        <p class="muted">Provide the details that appear on your payment confirmation to help us verify faster.</p>
+        <form id="orderForm" novalidate>
+          <div class="grid-two">
+            <div>
+              <label for="customerName">Name on payment receipt</label>
+              <input id="customerName" name="name" type="text" placeholder="e.g. Abdallah Nangere" required />
+            </div>
+            <div>
+              <label for="customerPhone">Phone number (11 digits)</label>
+              <input id="customerPhone" name="phone" type="tel" placeholder="e.g. 08012345678" required inputmode="numeric" pattern="0[789][0-9]{9}" />
+            </div>
+          </div>
+          <div class="grid-two">
+            <div>
+              <label for="selectedProduct">Selected product</label>
+              <input id="selectedProduct" name="product" type="text" readonly />
+            </div>
+            <div>
+              <label for="selectedPrice">Amount paid (₦)</label>
+              <input id="selectedPrice" name="price" type="number" readonly />
+            </div>
+          </div>
+          <div>
+            <label for="additionalNotes">Additional note (optional)</label>
+            <textarea id="additionalNotes" name="notes" placeholder="Provide the transaction reference or extra instructions for our support team."></textarea>
+          </div>
+          <div class="actions">
+            <button class="btn" type="button" data-action="back-to-payment">Go back</button>
+            <button class="btn btn-primary whatsapp-cta" type="submit">Send order via WhatsApp</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <nav>
+        <a href="/">Home</a>
+        <a href="/agent.html">Agents</a>
+        <a href="/contact.html">Support</a>
+        <a href="/admin.html">Admin</a>
+      </nav>
+      <small id="footerCopy">© 2025 Sauki Data Links — Developed by Abdallah Nangere</small>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+  <script src="/js/buy.js" defer></script>
+</body>
+
+</html>

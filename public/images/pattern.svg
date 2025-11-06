@@ -1,0 +1,36 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g opacity="0.5">
+    <circle cx="60" cy="60" r="40" stroke="url(#paint0_linear)" stroke-width="1.5" />
+    <circle cx="340" cy="240" r="32" stroke="url(#paint1_linear)" stroke-width="1.2" />
+    <rect x="250" y="60" width="52" height="52" rx="12" stroke="url(#paint2_linear)" stroke-width="1.4" />
+    <rect x="80" y="250" width="64" height="64" rx="16" stroke="url(#paint3_linear)" stroke-width="1.6" />
+    <path d="M150 150C150 132.327 164.327 118 182 118C199.673 118 214 132.327 214 150C214 167.673 199.673 182 182 182" stroke="url(#paint4_linear)" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M286 310C286 292.327 300.327 278 318 278" stroke="url(#paint5_linear)" stroke-width="1.4" stroke-linecap="round" />
+  </g>
+  <defs>
+    <linearGradient id="paint0_linear" x1="20" y1="20" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.75" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="paint1_linear" x1="300" y1="210" x2="380" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.6" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="paint2_linear" x1="250" y1="60" x2="312" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.65" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05" />
+    </linearGradient>
+    <linearGradient id="paint3_linear" x1="80" y1="250" x2="144" y2="314" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.7" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="paint4_linear" x1="170" y1="118" x2="210" y2="182" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.6" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="paint5_linear" x1="286" y1="278" x2="318" y2="310" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.6" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+</svg>

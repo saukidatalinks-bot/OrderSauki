@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Sauki Data Links</title>
+  <meta name="description" content="Reach Sauki Data Links via phone, email, or WhatsApp for customer support and business inquiries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="nav-bar">
+      <a class="brand" href="/">
+        <span>SDL</span>
+        Sauki Data Links
+      </a>
+      <button class="mobile-nav-toggle" data-toggle="nav">Menu</button>
+      <nav class="nav-links" data-nav>
+        <a href="/buy.html">Buy Data</a>
+        <a href="/agent.html">Become an Agent</a>
+        <a href="/admin.html">Admin Portal</a>
+        <a href="/contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="badge">We are here to help</div>
+          <h1>Contact Sauki Data Links Support</h1>
+          <p>Talk to us about new orders, existing transactions, or partnership opportunities. Our support team is responsive and ready to assist.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cards-grid">
+        <article class="card stack">
+          <h3>Primary contact channels</h3>
+          <ul class="contact-list">
+            <li>📞 Phone: <a class="highlight" href="tel:08164135836">08164135836</a></li>
+            <li>📧 Email: <a class="highlight" href="mailto:saukidatalinks@gmail.com">saukidatalinks@gmail.com</a></li>
+            <li>💬 WhatsApp: <a class="highlight" href="https://wa.me/2348164135836" target="_blank" rel="noopener">https://wa.me/2348164135836</a></li>
+            <li>🕒 Support hours: 8am – 9pm WAT (Mon - Sat)</li>
+          </ul>
+        </article>
+
+        <article class="card stack">
+          <h3>Why customers love Sauki</h3>
+          <p>Fast fulfilment, proactive communication, and a human voice behind every transaction. Whether you are purchasing data or managing a large customer base, we are an extension of your business.</p>
+          <p class="muted">Use the quick form to send us a WhatsApp ticket instantly.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="alert" id="contactAlert"></div>
+      <div class="step">
+        <h3>Send us a WhatsApp ticket</h3>
+        <form id="contactForm" novalidate>
+          <div class="grid-two">
+            <div>
+              <label for="contactName">Your name</label>
+              <input id="contactName" name="name" type="text" placeholder="e.g. Abdallah Nangere" required />
+            </div>
+            <div>
+              <label for="contactPhone">Phone number</label>
+              <input id="contactPhone" name="phone" type="tel" placeholder="08012345678" required inputmode="numeric" pattern="0[789][0-9]{9}" />
+            </div>
+          </div>
+          <div>
+            <label for="contactTopic">Topic</label>
+            <select id="contactTopic" name="topic" required>
+              <option value="">Select an option</option>
+              <option value="New Order">New order</option>
+              <option value="Existing Order">Existing order</option>
+              <option value="Agent Inquiry">Agent inquiry</option>
+              <option value="Partnership">Partnership</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" required placeholder="How can we support you today?"></textarea>
+          </div>
+          <button class="btn btn-primary whatsapp-cta" type="submit">Chat with us on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <nav>
+        <a href="/">Home</a>
+        <a href="/buy.html">Buy Data</a>
+        <a href="/agent.html">Agents</a>
+        <a href="/admin.html">Admin</a>
+      </nav>
+      <small id="footerCopy">© 2025 Sauki Data Links — Developed by Abdallah Nangere</small>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+  <script src="/js/contact.js" defer></script>
+</body>
+
+</html>
