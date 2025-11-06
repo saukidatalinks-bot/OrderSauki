@@ -1,0 +1,56 @@
+[
+  {
+    "id": "mtn-1gb",
+    "network": "MTN",
+    "name": "MTN 1GB",
+    "price": 500,
+    "validity": "1 Month",
+    "enabled": true,
+    "createdAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "mtn-2gb",
+    "network": "MTN",
+    "name": "MTN 2GB",
+    "price": 1000,
+    "validity": "1 Month",
+    "enabled": true,
+    "createdAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "mtn-5gb",
+    "network": "MTN",
+    "name": "MTN 5GB",
+    "price": 2000,
+    "validity": "1 Month",
+    "enabled": true,
+    "createdAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "mtn-10gb",
+    "network": "MTN",
+    "name": "MTN 10GB",
+    "price": 4000,
+    "validity": "1 Month",
+    "enabled": true,
+    "createdAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "airtel-10gb",
+    "network": "Airtel",
+    "name": "Airtel 10GB",
+    "price": 4000,
+    "validity": "1 Month",
+    "enabled": true,
+    "createdAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "airtel-25gb",
+    "network": "Airtel",
+    "name": "Airtel 25GB",
+    "price": 10000,
+    "validity": "1 Month",
+    "enabled": true,
+    "createdAt": "2025-01-01T00:00:00.000Z"
+  }
+]

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Sauki Data Links</title>
+  <meta name="description" content="Manage Sauki Data Links products, payment settings, orders, and administrator accounts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="nav-bar">
+      <a class="brand" href="/">
+        <span>SDL</span>
+        Sauki Data Links
+      </a>
+      <button class="mobile-nav-toggle" data-toggle="nav">Menu</button>
+      <nav class="nav-links" data-nav>
+        <a href="/buy.html">Buy Data</a>
+        <a href="/agent.html">Become an Agent</a>
+        <a href="/admin.html" aria-current="page">Admin Portal</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" data-section="login">
+      <div class="step">
+        <h3>Administrator access</h3>
+        <p class="muted">Login with your credentials to manage products, payment details, and users. Default credentials: <strong>Abdallah2025</strong> / <strong>AAUNangere@2003</strong>.</p>
+        <div class="alert" id="loginAlert"></div>
+        <form id="adminLoginForm" novalidate>
+          <div class="stack">
+            <div>
+              <label for="adminUsername">Username</label>
+              <input id="adminUsername" name="username" type="text" placeholder="Enter username" required autofocus />
+            </div>
+            <div>
+              <label for="adminPassword">Password</label>
+              <input id="adminPassword" name="password" type="password" placeholder="Enter password" required />
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Sign in</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section hidden" data-section="dashboard">
+      <div class="card-header">
+        <div>
+          <h3>Platform control centre</h3>
+          <p class="muted" id="adminWelcome">Manage daily operations, monitor orders, and configure platform settings.</p>
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-secondary" type="button" id="refreshDashboard">Refresh data</button>
+          <button class="btn" type="button" id="logoutButton">Logout</button>
+        </div>
+      </div>
+
+      <div class="alert" id="adminAlert"></div>
+
+      <div class="layout-split">
+        <article class="card stack">
+          <div class="card-header">
+            <h3>Payment settings</h3>
+            <span class="tag">Bank details</span>
+          </div>
+          <form id="paymentForm" novalidate>
+            <div>
+              <label for="paymentBank">Bank</label>
+              <input id="paymentBank" name="bank" type="text" required />
+            </div>
+            <div>
+              <label for="paymentAccountName">Account name</label>
+              <input id="paymentAccountName" name="accountName" type="text" required />
+            </div>
+            <div>
+              <label for="paymentAccountNumber">Account number</label>
+              <input id="paymentAccountNumber" name="accountNumber" type="text" inputmode="numeric" required />
+            </div>
+            <button class="btn btn-primary" type="submit">Save payment details</button>
+          </form>
+        </article>
+
+        <article class="card stack">
+          <div class="card-header">
+            <h3 id="productFormTitle">Create new plan</h3>
+            <button class="btn-text" type="button" id="resetProductForm">Reset form</button>
+          </div>
+          <form id="productForm" novalidate>
+            <input type="hidden" id="productId" name="id" />
+            <div>
+              <label for="productNetwork">Network</label>
+              <input id="productNetwork" name="network" type="text" placeholder="e.g. MTN" required />
+            </div>
+            <div>
+              <label for="productName">Plan name</label>
+              <input id="productName" name="name" type="text" placeholder="e.g. MTN 5GB" required />
+            </div>
+            <div class="grid-two">
+              <div>
+                <label for="productPrice">Price (₦)</label>
+                <input id="productPrice" name="price" type="number" min="0" required />
+              </div>
+              <div>
+                <label for="productValidity">Validity</label>
+                <input id="productValidity" name="validity" type="text" placeholder="e.g. 1 Month" required />
+              </div>
+            </div>
+            <div>
+              <label class="muted" for="productEnabled">
+                <input id="productEnabled" name="enabled" type="checkbox" checked />
+                <span>Show on buy page</span>
+              </label>
+            </div>
+            <button class="btn btn-primary" type="submit">Save plan</button>
+          </form>
+        </article>
+      </div>
+
+      <article class="card stack">
+        <div class="card-header">
+          <h3>Product catalogue</h3>
+          <span class="tag" id="productCount">0 plans</span>
+        </div>
+        <div class="table-container" id="productTableContainer">
+          <div class="empty-state">No plans available.</div>
+        </div>
+      </article>
+
+      <article class="card stack">
+        <div class="card-header">
+          <h3>Order summaries</h3>
+          <span class="tag" id="orderCount">0 orders</span>
+        </div>
+        <div class="table-container" id="orderTableContainer">
+          <div class="empty-state">No orders logged yet.</div>
+        </div>
+      </article>
+
+      <article class="card stack">
+        <div class="card-header">
+          <h3>Administrator accounts</h3>
+          <span class="tag" id="adminUserCount">0 admins</span>
+        </div>
+        <form id="adminUserForm" class="layout-split" novalidate>
+          <div>
+            <label for="newAdminUsername">Username</label>
+            <input id="newAdminUsername" name="username" type="text" required />
+          </div>
+          <div>
+            <label for="newAdminPassword">Password</label>
+            <input id="newAdminPassword" name="password" type="password" required />
+          </div>
+          <button class="btn btn-primary" type="submit">Add admin user</button>
+        </form>
+        <div class="table-container" id="adminUsersContainer">
+          <div class="empty-state">Only the default administrator exists.</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <nav>
+        <a href="/">Home</a>
+        <a href="/buy.html">Buy Data</a>
+        <a href="/agent.html">Agents</a>
+        <a href="/contact.html">Support</a>
+      </nav>
+      <small id="footerCopy">© 2025 Sauki Data Links — Developed by Abdallah Nangere</small>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+
+</html>

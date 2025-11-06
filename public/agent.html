@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Become an Agent | Sauki Data Links</title>
+  <meta name="description" content="Join Sauki Data Links as an agent, sell data bundles daily, and enjoy premium support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="nav-bar">
+      <a class="brand" href="/">
+        <span>SDL</span>
+        Sauki Data Links
+      </a>
+      <button class="mobile-nav-toggle" data-toggle="nav">Menu</button>
+      <nav class="nav-links" data-nav>
+        <a href="/buy.html">Buy Data</a>
+        <a href="/agent.html" aria-current="page">Become an Agent</a>
+        <a href="/admin.html">Admin Portal</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="badge">Partner with Sauki Data Links</div>
+          <h1>Unlock higher margins as a certified agent</h1>
+          <p>
+            Earn more while delivering reliable data services. We empower business owners with wholesale bundles, real-time support, and fair performance requirements.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cards-grid">
+        <article class="card stack">
+          <h3>Agent requirements</h3>
+          <ul class="contact-list">
+            <li>Operate a business selling at least <strong>10GB per day</strong>.</li>
+            <li>Maintain <strong>50GB consecutive sales</strong> to retain premium status.</li>
+            <li>Provide active phone, email, and business category.</li>
+            <li>Commit to exceptional customer response and transparency.</li>
+          </ul>
+        </article>
+
+        <article class="card stack">
+          <h3>What you receive</h3>
+          <p>Wholesale pricing, dedicated WhatsApp support, performance tracking, and marketing assets to boost your visibility.</p>
+          <p>We combine accountability with growth. The more consistent you are, the better your exclusive offers.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="alert" id="agentAlert"></div>
+      <div class="step">
+        <h3>Submit your agent application</h3>
+        <p class="muted">Your information is sent directly to our WhatsApp line for immediate review.</p>
+        <form id="agentForm" novalidate>
+          <div class="grid-two">
+            <div>
+              <label for="agentName">Full name</label>
+              <input id="agentName" name="name" type="text" placeholder="e.g. Abdallah Nangere" required />
+            </div>
+            <div>
+              <label for="agentPhone">Phone number</label>
+              <input id="agentPhone" name="phone" type="tel" placeholder="08012345678" required inputmode="numeric" pattern="0[789][0-9]{9}" />
+            </div>
+          </div>
+          <div class="grid-two">
+            <div>
+              <label for="agentEmail">Email address</label>
+              <input id="agentEmail" name="email" type="email" placeholder="agent@example.com" required />
+            </div>
+            <div>
+              <label for="businessType">Business type</label>
+              <select id="businessType" name="businessType" required>
+                <option value="">Select option</option>
+                <option value="Online">Online</option>
+                <option value="Physical">Physical</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-two">
+            <div>
+              <label for="dailySales">Average daily sales (GB)</label>
+              <input id="dailySales" name="dailySales" type="number" min="0" placeholder="e.g. 25" required />
+            </div>
+            <div>
+              <label for="socialHandle">Business handle (optional)</label>
+              <input id="socialHandle" name="handle" type="text" placeholder="Instagram, Facebook or website" />
+            </div>
+          </div>
+          <div>
+            <label for="interestStatement">Statement of interest</label>
+            <textarea id="interestStatement" name="interest" required placeholder="Tell us about your business goals, customers, and how Sauki Data Links can support you."></textarea>
+          </div>
+          <button class="btn btn-primary whatsapp-cta" type="submit">Send application via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <nav>
+        <a href="/">Home</a>
+        <a href="/buy.html">Buy Data</a>
+        <a href="/contact.html">Support</a>
+        <a href="/admin.html">Admin</a>
+      </nav>
+      <small id="footerCopy">© 2025 Sauki Data Links — Developed by Abdallah Nangere</small>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+  <script src="/js/agent.js" defer></script>
+</body>
+
+</html>
